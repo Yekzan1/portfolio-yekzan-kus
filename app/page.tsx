@@ -106,7 +106,10 @@ export default function Page() {
           <div className="profile-copy">
             <p className="profile-date">Développement web · Programmation · Automatisation</p>
             <h1>{INFOS_PERSONNELLES.nom}</h1>
-            <p className="profile-role">Développement web et logiciel</p>
+            <p className="profile-role">Développeur web full-stack · Recherche d’alternance (septembre 2027)</p>
+            <div style={{ display: "inline-block", margin: "8px 0 12px", padding: "8px 14px", borderRadius: "8px", background: "#f1f5f9", border: "1px solid #cbd5e1", color: "#0f172a", fontSize: "0.92rem", fontWeight: 500 }}>
+              <strong>Alternance d’un an à partir de septembre 2027</strong> · Rythme : 3 semaines en entreprise / 1 semaine en formation (Licence 3 Informatique)
+            </div>
             <p className="profile-bio">{INFOS_PERSONNELLES.bio}</p>
             <div className="profile-facts"><span>Villefranche-sur-Saône · Rhône</span><span>Sites web &amp; applications en production</span><span>PHP · JavaScript · Python</span><span>Automatisation &amp; intégration d’API</span></div>
             <div className="profile-links">
@@ -167,7 +170,7 @@ export default function Page() {
 
         <section className="content-section">
           <div className="section-title"><div><h2>Projets applicatifs</h2><p>Projets personnels et scolaires.</p></div></div>
-          <div className="small-project-grid">{PROJETS_APPLICATIFS.map((projet) => <article className="small-project" key={projet.titre}><p className="small-project-type">{projet.type}</p><h3>{projet.titre}</h3><p>{projet.description}</p><p className="technology-line">{projet.donnees}</p><div className="small-project-links"><a href={projet.url} target="_blank" rel="noreferrer">Voir le projet ↗</a><a href={projet.github} target="_blank" rel="noreferrer">Code ↗</a></div></article>)}</div>
+          <div className="small-project-grid">{PROJETS_APPLICATIFS.map((projet) => <article className="small-project" key={projet.titre}>{projet.image && <div style={{ position: "relative", width: "100%", aspectRatio: "16 / 10", borderRadius: "8px", overflow: "hidden", marginBottom: "14px", border: "1px solid rgba(15, 23, 42, 0.08)" }}><Image src={projet.image} alt={projet.imageAlt || projet.titre} fill sizes="(max-width: 700px) 100vw, 420px" style={{ objectFit: "cover", objectPosition: "top" }} /></div>}<p className="small-project-type">{projet.type}</p><h3>{projet.titre}</h3><p>{projet.description}</p><p className="technology-line">{projet.donnees}</p><div className="small-project-links"><a href={projet.url} target="_blank" rel="noreferrer">{projet.url === projet.github ? "Voir le dépôt GitHub ↗" : "Voir le projet ↗"}</a>{projet.url !== projet.github && <a href={projet.github} target="_blank" rel="noreferrer">Code ↗</a>}</div></article>)}</div>
         </section>
 
         <section id="competences" className="content-section two-column-section">
@@ -190,7 +193,7 @@ export default function Page() {
           </div>
         </section>
 
-        <section id="contact" className="contact-section"><div><h2>Contact</h2><p>Je poursuis un BTS SIO, option SLAM, et j’intègre la Licence 3 Informatique au Campus du Beaujolais en septembre 2027. Contacte-moi pour échanger sur mes projets et mon parcours.</p></div><div className="contact-list"><a href={`mailto:${INFOS_PERSONNELLES.email}`}>{INFOS_PERSONNELLES.email}</a><a href={`tel:${INFOS_PERSONNELLES.telephoneBrut}`}>{INFOS_PERSONNELLES.telephone}</a><span>{INFOS_PERSONNELLES.localisation}</span></div></section>
+        <section id="contact" className="contact-section"><div><h2>Contact</h2><p>Je poursuis un BTS SIO, option SLAM, et je recherche une alternance d’un an à partir de septembre 2027 (3 semaines en entreprise / 1 semaine en formation) pour ma Licence 3 Informatique au Campus du Beaujolais. Contactez-moi pour échanger sur mes projets et mon parcours.</p></div><div className="contact-list"><a href={`mailto:${INFOS_PERSONNELLES.email}`}>{INFOS_PERSONNELLES.email}</a><a href={`tel:${INFOS_PERSONNELLES.telephoneBrut}`}>{INFOS_PERSONNELLES.telephone}</a><span>{INFOS_PERSONNELLES.localisation}</span></div></section>
       </main>
 
       <footer className="old-footer"><div className="conteneur footer-inner"><p>© {new Date().getFullYear()} {INFOS_PERSONNELLES.nom}</p><div><a href={INFOS_PERSONNELLES.github} target="_blank" rel="noreferrer">GitHub</a><a href={INFOS_PERSONNELLES.linkedin} target="_blank" rel="noreferrer">LinkedIn</a><a href={INFOS_PERSONNELLES.cvPdf} download>CV PDF</a></div></div></footer>

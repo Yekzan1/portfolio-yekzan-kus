@@ -8,7 +8,7 @@ export const INFOS_PERSONNELLES = {
   linkedin: "https://www.linkedin.com/in/yekzan-kus-674483325/",
   cvPdf: "/cv-yekzan-kus.pdf",
   portrait: "/photo-cv.webp",
-  bio: "Je développe des sites web et des applications, et j’automatise des tâches avec des scripts et des workflows. J’aime comprendre comment un outil fonctionne, repérer ce qui ralentit le travail et le simplifier. J’utilise Claude Code, Codex et Antigravity CLI pour configurer des workflows avec sous-agents, serveurs MCP et skills personnalisés.",
+  bio: "Je développe des sites web et des applications métiers en PHP, Laravel, JavaScript et Python. J’aime comprendre comment un outil fonctionne, repérer ce qui ralentit le travail et le simplifier — par exemple en intégrant un assistant relié à une base client (API Infomaniak, PostgreSQL) ou en automatisant la collecte de données.",
 };
 
 export const REALISATIONS = [
@@ -303,20 +303,57 @@ export const PROJETS_APPLICATIFS = [
   {
     titre: "Capte",
     type: "Outil de révision",
+    image: "/realisations/capte.png",
+    imageAlt: "Aperçu de l’application Capte",
     description:
-      "À partir d’un cours importé — PDF, document bureautique, photo ou texte — Capte prépare un résumé, une fiche de révision, un QCM corrigé et une explication simplifiée.",
+      "À partir d’un cours importé (PDF, document, photo ou texte), Capte génère des fiches de révision, des flashcards et des QCM corrigés. J’ai conçu l’interface et l’architecture back-end autour de Supabase et PostgreSQL pour gérer l’authentification, le stockage sécurisé des fichiers et le suivi de progression.",
     url: "https://capte.vercel.app",
     github: "https://github.com/Yekzan1/capte",
-    donnees: "Supabase · PostgreSQL · authentification · stockage de fichiers",
+    donnees: "Next.js · Supabase · PostgreSQL · authentification · stockage de fichiers",
   },
   {
     titre: "MindLoop",
     type: "Carte sociale",
+    image: "/realisations/mindloop.png",
+    imageAlt: "Aperçu de l’application MindLoop",
     description:
-      "Une carte géographique interactive où les zones, les relations entre amis et leur présence se mettent à jour en temps réel.",
+      "Carte interactive où les zones, les échanges de proximité et la présence entre amis se mettent à jour en direct. J’ai développé l’interface cartographique et choisi PostgreSQL avec Supabase Realtime pour synchroniser les positions et les statuts sans rechargement.",
     url: "https://mindloop-mu.vercel.app",
     github: "https://github.com/Yekzan1/MindLoop",
-    donnees: "Supabase · PostgreSQL · présence en temps réel",
+    donnees: "Next.js · Supabase Realtime · PostgreSQL · présence en temps réel",
+  },
+  {
+    titre: "Corvio",
+    type: "Site vitrine & présentation",
+    image: "/realisations/corvio.png",
+    imageAlt: "Aperçu du site de l’agence Corvio",
+    description:
+      "Site vitrine de présentation de services web sur mesure et de pilotage de projets. J’ai structuré les pages en TypeScript et Next.js avec une attention particulière portée à la rapidité d’affichage, à la hiérarchie visuelle et aux appels à l’action.",
+    url: "https://corviofr.vercel.app",
+    github: "https://github.com/Yekzan1/corviofr",
+    donnees: "Next.js · TypeScript · Tailwind CSS · Vercel",
+  },
+  {
+    titre: "Application web Laravel",
+    type: "Projet en développement",
+    image: "",
+    imageAlt: "",
+    description:
+      "Application web développée sous Laravel dans le cadre de ma formation BTS SIO SLAM. Mise en place d’une architecture MVC complète avec templates Blade, routage, validation des formulaires et persistance en base de données relationnelle.",
+    url: "https://github.com/Yekzan1/LaravelCSND2027",
+    github: "https://github.com/Yekzan1/LaravelCSND2027",
+    donnees: "PHP · Laravel · Blade · MVC · SQL",
+  },
+  {
+    titre: "Gestion de clinique vétérinaire",
+    type: "Projet en développement",
+    image: "",
+    imageAlt: "",
+    description:
+      "Application Java orientée objet dédiée à la gestion des animaux, des propriétaires et des consultations. Structuration du code en couches métier et accès aux données (DAO) avec séparation claire des responsabilités.",
+    url: "https://github.com/Yekzan1/VeterinaireCSND2627",
+    github: "https://github.com/Yekzan1/VeterinaireCSND2627",
+    donnees: "Java · POO · DAO · modélisation UML",
   },
 ];
 
@@ -357,9 +394,9 @@ export const COMPETENCES = [
       "Python pour l’extraction de données, C pour la gestion mémoire et Linux Debian.",
   },
   {
-    titre: "Automatisation et assistants de développement",
+    titre: "Automatisation et intégration d’API",
     description:
-      "Claude Code, Codex et Antigravity CLI : orchestration de workflows avec sous-agents, serveurs MCP, skills personnalisés GitHub, commandes slash et intégration d’APIs LLM Claude, Google et Infomaniak.",
+      "Automatisation de tâches en Python (extraction Pages Jaunes et suivi de prix CSV), intégration d’API REST en production (HelloAsso, Infomaniak pour le CRM HF Concept) et utilisation d’assistants de code pour accélérer les tests et la refactorisation.",
   },
 ];
 
