@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import {
   AUTRES_REALISATIONS,
   COMPETENCES,
@@ -22,11 +22,33 @@ export default function Page() {
   const [experienceOuverte, setExperienceOuverte] = useState<Experience | null>(null);
   const [menuOuvert, setMenuOuvert] = useState(false);
 
+  const fermerProjet = useCallback(() => {
+    setProjetOuvert(null);
+    if (window.location.hash === "#details-nexus-flow") {
+      window.history.replaceState(window.history.state, "", `${window.location.pathname}${window.location.search}#projets`);
+    }
+  }, []);
+
+  useEffect(() => {
+    const synchroniserDetails = () => {
+      if (window.location.hash === "#details-nexus-flow") {
+        const projet = REALISATIONS.find((item) => item.id === "nexus-flow");
+        if (projet) setProjetOuvert(projet);
+      } else {
+        setProjetOuvert((projet) => projet?.id === "nexus-flow" ? null : projet);
+      }
+    };
+
+    synchroniserDetails();
+    window.addEventListener("hashchange", synchroniserDetails);
+    return () => window.removeEventListener("hashchange", synchroniserDetails);
+  }, []);
+
   useEffect(() => {
     if (!projetOuvert && !experienceOuverte) return;
     const fermerAvecEchap = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setProjetOuvert(null);
+        fermerProjet();
         setExperienceOuverte(null);
       }
     };
@@ -37,7 +59,7 @@ export default function Page() {
       document.body.style.overflow = overflowInitial;
       window.removeEventListener("keydown", fermerAvecEchap);
     };
-  }, [projetOuvert, experienceOuverte]);
+  }, [projetOuvert, experienceOuverte, fermerProjet]);
 
   const fermerMenu = () => setMenuOuvert(false);
   const capturesProjet = projetOuvert
@@ -85,16 +107,15 @@ export default function Page() {
       <main id="contenu" className="conteneur main-content">
         <section className="profile-section" id="accueil">
           <div className="profile-copy">
-            <p className="profile-date">Développement web · Programmation · Automatisation</p>
             <h1>{INFOS_PERSONNELLES.nom}</h1>
-            <p className="profile-role">Développement web et logiciel</p>
+            <p className="profile-role">Développeur web · PHP / Laravel · IA appliquée</p>
             <p className="profile-bio">{INFOS_PERSONNELLES.bio}</p>
-            <div className="profile-facts"><span>Villefranche-sur-Saône · Rhône</span><span>Sites web &amp; applications en production</span><span>PHP · JavaScript · Python</span><span>Automatisation &amp; intégration d’API</span></div>
+            <div className="profile-facts"><span>Villefranche-sur-Saône · Rhône</span><span>Sites web &amp; applications en production</span><span>PHP · Laravel · JavaScript</span><span>IA intégrée aux outils métier</span></div>
             <div className="profile-links">
               <a className="button button-dark" href={`mailto:${INFOS_PERSONNELLES.email}`}>Me contacter</a>
               <a className="button button-light" href={INFOS_PERSONNELLES.github} target="_blank" rel="noreferrer">GitHub</a>
               <a className="button button-light" href={INFOS_PERSONNELLES.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
-              <a className="button button-light cv-mobile" href={INFOS_PERSONNELLES.cvPdf} download>CV (PDF)</a>
+              <a className="button button-light" href={INFOS_PERSONNELLES.cvPdf} download="CV-Yekzan-KUS.pdf">Télécharger le CV</a>
             </div>
           </div>
           <div className="profile-photo"><Image src={INFOS_PERSONNELLES.portrait} alt="Portrait de Yekzan KUS" fill priority sizes="(max-width: 640px) 112px, 144px" /></div>
@@ -105,17 +126,22 @@ export default function Page() {
           <div className="project-cards">
             {REALISATIONS.map((projet) => (
               <article className="featured-card" key={projet.id}>
-                <div className={`featured-image${projet.id === "nexus-flow" ? " featured-image--dashboard" : ""}`}><Image src={projet.image} alt={projet.imageAlt} fill sizes="(max-width: 700px) 100vw, 42vw" /></div>
+                <div className={`featured-image${projet.id === "afterish" ? " featured-image--afterish" : " featured-image--dashboard"}`}><Image src={projet.image} alt={projet.imageAlt} fill sizes="(max-width: 700px) min(calc(100vw - 32px), 520px), (max-width: 900px) calc(100vw - 48px), 50vw" /></div>
                 <div className="featured-content">
                   <div className="card-meta"><span>{projet.entreprise}</span><span>{projet.periode}</span></div>
-                  <p className="card-kicker">{projet.id === "afterish" ? "Site associatif · WordPress" : "CRM multi-entreprise"}</p>
+                  <p className="card-kicker">{projet.id === "afterish" ? "Site associatif · WordPress" : "CRM SaaS · assistant IA"}</p>
                   <h3>{projet.titre}</h3>
                   <p className="card-subtitle">{projet.sousTitre}</p>
                   <p className="card-description">{"resume" in projet ? projet.resume : projet.introduction}</p>
-                  {projet.id !== "nexus-flow" && <div className="card-facts">{projet.resultats.map((resultat) => <span key={resultat.libelle}><strong>{resultat.valeur}</strong> {resultat.libelle}</span>)}</div>}
+                  {projet.id === "afterish" && <div className="featured-outcome" aria-label="Résultats du portail After’ish">
+                    <p><strong>{projet.resultats[1].valeur}</strong><span>{projet.resultats[1].libelle}</span></p>
+                    <div><span>Portail livré en {projet.resultats[0].valeur}</span><span>{projet.resultats[2].valeur} {projet.resultats[2].libelle}</span></div>
+                  </div>}
                   <div className="technology-line">{projet.technologies}</div>
                   <div className="card-actions">
-                    <button className="button button-dark" type="button" onClick={() => setProjetOuvert(projet)}>Voir les détails</button>
+                    {projet.id === "nexus-flow"
+                      ? <a className="button button-dark" href="#details-nexus-flow">Voir les détails</a>
+                      : <button className="button button-dark" type="button" onClick={() => setProjetOuvert(projet)}>Voir les détails</button>}
                     <a className="button button-light" href={projet.lien} target="_blank" rel="noreferrer">{projet.id === "afterish" ? "Aller sur le site" : "Ouvrir la connexion"}<span aria-hidden="true"> ↗</span></a>
                   </div>
                 </div>
@@ -147,30 +173,45 @@ export default function Page() {
         </section>
 
         <section className="content-section">
-          <div className="section-title"><div><h2>Projets applicatifs</h2><p>Projets personnels et scolaires.</p></div></div>
-          <div className="small-project-grid">{PROJETS_APPLICATIFS.map((projet) => <article className="small-project" key={projet.titre}><p className="small-project-type">{projet.type}</p><h3>{projet.titre}</h3><p>{projet.description}</p><p className="technology-line">{projet.donnees}</p><div className="small-project-links"><a href={projet.url} target="_blank" rel="noreferrer">Voir le projet ↗</a><a href={projet.github} target="_blank" rel="noreferrer">Code ↗</a></div></article>)}</div>
+          <div className="section-title"><div><h2>Projets applicatifs</h2><p>Applications en développement et projets personnels.</p></div></div>
+          <div className="small-project-grid">{PROJETS_APPLICATIFS.map((projet) => <article className="small-project" key={projet.titre}><p className="small-project-type">{projet.type}</p><h3>{projet.titre}</h3><p>{projet.description}</p><p className="technology-line">{projet.donnees}</p><div className="small-project-links"><a href={projet.url} target="_blank" rel="noreferrer">{projet.type === "Projet en développement" ? "Voir le dépôt GitHub ↗" : "Voir le projet ↗"}</a>{projet.url !== projet.github && <a href={projet.github} target="_blank" rel="noreferrer">Code ↗</a>}</div></article>)}</div>
         </section>
 
         <section id="competences" className="content-section two-column-section">
-          <div><div className="section-title"><div><h2>Compétences techniques</h2><p>Les langages, outils et méthodes que j’utilise.</p></div></div><div className="skill-cards">{COMPETENCES.map((competence) => <article className="skill-card" key={competence.titre}><h3>{competence.titre}</h3><p>{competence.description}</p></article>)}</div></div>
+          <div><div className="section-title"><div><h2>Compétences techniques</h2><p>Langages, outils et méthodes, regroupés par domaine.</p></div></div><div className="skill-cards">{COMPETENCES.map((competence) => <article className="skill-card" key={competence.titre}><h3>{competence.titre}</h3><p>{competence.description}</p><div className="skill-groups">{competence.groupes.map((groupe) => <p className="skill-group" key={groupe.libelle}><span>{groupe.libelle}</span><strong>{groupe.valeurs}</strong></p>)}</div></article>)}</div></div>
           <div><div className="section-title"><div><h2>Formation</h2><p>Mon parcours en informatique.</p></div></div><div className="education-list">{FORMATIONS.map((formation) => <article className="education-card" key={formation.diplome}><div><h3>{formation.diplome}</h3><p>{formation.etablissement}</p></div><span>{formation.periode}</span><p>{formation.detail}</p></article>)}</div><div className="interest-card"><h3>En dehors du développement</h3><p>{LOISIR}</p></div></div>
         </section>
 
-        <section id="contact" className="contact-section"><div><h2>Contact</h2><p>Je poursuis un BTS SIO, option SLAM, et j’intègre la Licence 3 Informatique au Campus du Beaujolais en septembre 2027. Contacte-moi pour échanger sur mes projets et mon parcours.</p></div><div className="contact-list"><a href={`mailto:${INFOS_PERSONNELLES.email}`}>{INFOS_PERSONNELLES.email}</a><a href={`tel:${INFOS_PERSONNELLES.telephoneBrut}`}>{INFOS_PERSONNELLES.telephone}</a><span>{INFOS_PERSONNELLES.localisation}</span></div></section>
+        <section id="cv" className="content-section">
+          <div className="section-title">
+            <div>
+              <h2>Mon CV</h2>
+              <p>Consultez mon parcours directement ci-dessous ou téléchargez-le en PDF.</p>
+            </div>
+            <a className="button button-dark" href={INFOS_PERSONNELLES.cvPdf} download="CV-Yekzan-KUS.pdf">Télécharger le CV (PDF)</a>
+          </div>
+          <div style={{ width: "100%", height: "820px", border: "1px solid rgba(15, 23, 42, 0.12)", borderRadius: "12px", overflow: "hidden", background: "#f8fafc" }}>
+            <object data={`${INFOS_PERSONNELLES.cvPdf}#view=FitH`} type="application/pdf" width="100%" height="100%" aria-label="CV de Yekzan KUS">
+              <iframe src={`${INFOS_PERSONNELLES.cvPdf}#view=FitH`} title="CV de Yekzan KUS" width="100%" height="100%" style={{ border: "none" }} />
+            </object>
+          </div>
+        </section>
+
+        <section id="contact" className="contact-section"><div><h2>Contact</h2><p>Tu as un projet, une idée à transformer en application ou un outil à améliorer ? Écris-moi, je serai ravi d’en discuter.</p></div><div className="contact-list"><a href={`mailto:${INFOS_PERSONNELLES.email}`}>{INFOS_PERSONNELLES.email}</a><a href={`tel:${INFOS_PERSONNELLES.telephoneBrut}`}>{INFOS_PERSONNELLES.telephone}</a><span>{INFOS_PERSONNELLES.localisation}</span></div></section>
       </main>
 
       <footer className="old-footer"><div className="conteneur footer-inner"><p>© {new Date().getFullYear()} {INFOS_PERSONNELLES.nom}</p><div><a href={INFOS_PERSONNELLES.github} target="_blank" rel="noreferrer">GitHub</a><a href={INFOS_PERSONNELLES.linkedin} target="_blank" rel="noreferrer">LinkedIn</a><a href={INFOS_PERSONNELLES.cvPdf} download>CV PDF</a></div></div></footer>
 
-      {projetOuvert && <div className="modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setProjetOuvert(null); }}>
+      {projetOuvert && <div className="modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) fermerProjet(); }}>
         <section className="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-          <div className="modal-heading"><div><p className="card-meta">{projetOuvert.entreprise} · {projetOuvert.periode}</p><h2 id="modal-title">{projetOuvert.titre}</h2><p>{projetOuvert.sousTitre}</p></div><button className="modal-close" type="button" aria-label="Fermer les détails" onClick={() => setProjetOuvert(null)}>×</button></div>
+          <div className="modal-heading"><div><p className="card-meta">{projetOuvert.entreprise} · {projetOuvert.periode}</p><h2 id="modal-title">{projetOuvert.titre}</h2><p>{projetOuvert.sousTitre}</p></div><button className="modal-close" type="button" aria-label="Fermer les détails" onClick={fermerProjet}>×</button></div>
           <p className="modal-intro">{projetOuvert.introduction}</p>
           <div className="modal-results">{projetOuvert.resultats.map((resultat) => <div key={resultat.libelle}><strong>{resultat.valeur}</strong><span>{resultat.libelle}</span></div>)}</div>
           <div className="modal-section"><h3>Ce que j’ai fait</h3><ul>{projetOuvert.mission.map((mission) => <li key={mission}>{mission}</li>)}</ul></div>
-          {projetOuvert.id === "nexus-flow" && <div className="modal-section"><h3>Outils et intégrations</h3><ul><li>J’ai participé à l’intégration de l’API Infomaniak AI dans l’application.</li><li>J’ai utilisé Supabase au cours du projet, en complément des vérifications PostgreSQL et Prisma décrites dans mon rapport.</li><li>Claude Code m’a aidé à analyser le bug et à explorer le code. Je vérifiais les skills utilisés, consultais la documentation officielle et testais les changements en conditions réelles, avec validation de mon tuteur.</li></ul></div>}
+          {projetOuvert.id === "nexus-flow" && <div className="modal-section"><h3>L’assistant IA dans le CRM</h3><p>J’ai participé à l’intégration de l’API Infomaniak AI. L’assistant peut s’appuyer sur les données clients, aider à préparer un rendez-vous et conduire l’utilisateur vers la bonne page du CRM.</p><p>Pour l’intégrer, il fallait le relier aux données et aux écrans déjà utilisés par l’équipe. J’ai vérifié ses réponses et son fonctionnement dans les parcours du CRM, avec la validation de mon tuteur.</p><h3>Outils utilisés</h3><p>PostgreSQL, Supabase et Prisma pour les données ; API Infomaniak pour l’assistant. J’ai aussi utilisé Claude Code pour explorer le dépôt et analyser le bug d’inscription, puis vérifié les changements dans l’application.</p></div>}
           <div className="modal-section"><h3>Captures du projet</h3><div className="modal-gallery">{capturesProjet.map((capture) => <figure key={capture.image}><Image src={capture.image} alt={capture.alt} width={capture.width} height={capture.height} sizes="(max-width: 720px) 100vw, 50vw" /><figcaption>{capture.legende}</figcaption></figure>)}</div></div>
           {projetOuvert.code && <div className="modal-section"><h3>Exemple de code PHP</h3><p>{projetOuvert.code.explication}</p><div className="code-window"><div>{projetOuvert.code.fichier}</div><pre><code>{projetOuvert.code.extrait}</code></pre></div></div>}
-          {projetOuvert.id === "nexus-flow" && <div className="modal-section"><h3>Correction du parcours d’inscription</h3><p>Le rapport décrit un compte qui pouvait rester créé sans workspace utilisable. J’ai corrigé le flux pour valider les données, créer l’utilisateur et son organisation, puis supprimer les éléments déjà créés si une étape échoue.</p><div className="code-window"><div>Provisionnement · extrait schématique fidèle au correctif</div><pre><code>{pseudoCodeInscription}</code></pre></div><ol className="modal-steps">{projetOuvert.etapesInscription?.map((etape) => <li key={etape}>{etape}</li>)}</ol></div>}
+          {projetOuvert.id === "nexus-flow" && <div className="modal-section"><h3>Fiabiliser l’inscription</h3><p>J’ai rencontré un cas où le compte était créé dans le service d’authentification, mais où la création de l’espace client échouait ensuite. Avec mon tuteur, j’ai repris le parcours pour valider les informations, lier le compte à la bonne entreprise et nettoyer les éléments déjà créés en cas d’échec.</p><div className="code-window"><div>Parcours d’inscription · résumé du correctif</div><pre><code>{pseudoCodeInscription}</code></pre></div><ol className="modal-steps">{projetOuvert.etapesInscription?.map((etape) => <li key={etape}>{etape}</li>)}</ol></div>}
           <div className="modal-bottom"><span className="technology-line">{projetOuvert.technologies}</span><a className="button button-dark" href={projetOuvert.lien} target="_blank" rel="noreferrer">{projetOuvert.id === "afterish" ? "Aller sur le site" : "Ouvrir la connexion"}<span aria-hidden="true"> ↗</span></a></div>
         </section>
       </div>}
