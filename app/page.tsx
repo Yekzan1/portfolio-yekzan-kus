@@ -93,7 +93,32 @@ export default function Page() {
             <a href="#parcours">Expériences</a>
             <a href="#competences">Compétences</a>
             <a href="#contact">Contact</a>
-            <a className="cv-nav" href={INFOS_PERSONNELLES.cvPdf} download="CV-Yekzan-KUS.pdf">CV (PDF)</a>
+            <a
+              className="cv-nav"
+              href={INFOS_PERSONNELLES.cvPdf}
+              download="CV-Yekzan-KUS.pdf"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "8px",
+                padding: "9px 18px",
+                borderRadius: "9999px",
+                background: "linear-gradient(135deg, #0f172a 0%, #1e293b 100%)",
+                color: "#ffffff",
+                fontWeight: 600,
+                fontSize: "0.9rem",
+                boxShadow: "0 4px 14px rgba(15, 23, 42, 0.22)",
+                border: "1px solid rgba(255, 255, 255, 0.14)",
+                textDecoration: "none",
+              }}
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>Télécharger le CV</span>
+            </a>
           </nav>
           <button className="menu-toggle" type="button" aria-expanded={menuOuvert} aria-controls="menu-mobile" aria-label={menuOuvert ? "Fermer le menu" : "Ouvrir le menu"} onClick={() => setMenuOuvert(!menuOuvert)}>
             <span /><span /><span />
