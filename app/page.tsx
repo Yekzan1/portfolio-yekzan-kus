@@ -78,7 +78,6 @@ export default function Page() {
               style={{
                 display: "inline-flex",
                 alignItems: "center",
-                gap: "8px",
                 padding: "9px 18px",
                 borderRadius: "9999px",
                 background: "linear-gradient(135deg, #0f172a 0%, #1e293b 100%)",
@@ -90,12 +89,7 @@ export default function Page() {
                 textDecoration: "none",
               }}
             >
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                <polyline points="7 10 12 15 17 10" />
-                <line x1="12" y1="15" x2="12" y2="3" />
-              </svg>
-              <span>Télécharger le CV</span>
+              Télécharger le CV
             </a>
           </nav>
           <button className="menu-toggle" type="button" aria-expanded={menuOuvert} aria-controls="menu-mobile" aria-label={menuOuvert ? "Fermer le menu" : "Ouvrir le menu"} onClick={() => setMenuOuvert(!menuOuvert)}>
