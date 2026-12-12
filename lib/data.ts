@@ -334,6 +334,39 @@ export const PROJETS_APPLICATIFS = [
     donnees: "Next.js · TypeScript · Tailwind CSS · Vercel",
   },
   {
+    titre: "Corvio Space (Démo interactive)",
+    type: "Démonstration client · Corvio",
+    image: "/realisations/corvio-demo-space.png",
+    imageAlt: "Aperçu de la démonstration interactive Corvio Space",
+    description:
+      "Générateur interactif d’espace de pilotage sur mesure permettant aux prospects de tester un tableau de bord personnalisé selon leur secteur d’activité et leur ville en quelques secondes.",
+    url: "https://corvio-demo-space.vercel.app",
+    github: "https://github.com/Yekzan1/corvio-demo-space",
+    donnees: "Next.js · TypeScript · Tailwind CSS · Vercel",
+  },
+  {
+    titre: "Hair Spa (Démo Corvio)",
+    type: "Démonstration client · Corvio",
+    image: "/realisations/corvio-demo-hairspa.png",
+    imageAlt: "Aperçu de la démonstration Hair Spa réalisée pour Corvio",
+    description:
+      "Prototype de site vitrine et prise de rendez-vous conçu pour un institut de head spa à Villefranche-sur-Saône. Travail sur l’identité visuelle, la mise en avant des rituels de soins et le parcours de réservation.",
+    url: "https://corvio-demo-hairspa.vercel.app",
+    github: "https://github.com/Yekzan1/corvio-demo-hairspa",
+    donnees: "Next.js · TypeScript · Tailwind CSS · Vercel",
+  },
+  {
+    titre: "i.K. Formation (Démo Corvio)",
+    type: "Démonstration client · Corvio",
+    image: "/realisations/corvio-demo-ikformation.png",
+    imageAlt: "Aperçu de la démonstration i.K. Formation réalisée par Yekzan KUS pour Corvio",
+    description:
+      "Démonstration de site de services informatiques à domicile (formation, installation, dépannage), conçue pour mettre en avant les prestations, la zone d’intervention et la prise de contact rapide.",
+    url: "https://corvio-demo-ikformation.vercel.app",
+    github: "https://github.com/Yekzan1/corvio-demo-ikformation",
+    donnees: "Next.js · TypeScript · Tailwind CSS · Vercel",
+  },
+  {
     titre: "Application web Laravel",
     type: "Projet en développement",
     image: "",
